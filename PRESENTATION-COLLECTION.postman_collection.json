@@ -1,0 +1,683 @@
+{
+	"info": {
+		"name": "Community Support System - PRESENTATION COLLECTION",
+		"description": "Complete API collection organized by requirements for easy demonstration",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"version": "4.0.0"
+	},
+	"item": [
+		{
+			"name": "📊 REQ 1 - Show All Tables (ERD)",
+			"description": "Demonstrate all 6 tables exist",
+			"item": [
+				{
+					"name": "1. Get All Locations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/locations",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "locations"]
+						}
+					}
+				},
+				{
+					"name": "2. Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users"]
+						}
+					}
+				},
+				{
+					"name": "3. Get All Skills",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/skills",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "skills"]
+						}
+					}
+				},
+				{
+					"name": "4. Get All Requests",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/requests",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "requests"]
+						}
+					}
+				},
+				{
+					"name": "5. Get All Assignments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/assignments",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "assignments"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "💾 REQ 2 - Save Location (2 Marks)",
+			"description": "Demonstrate saving location with relationships",
+			"item": [
+				{
+					"name": "1. Create New Location",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"province\": \"Southern Province\",\n  \"district\": \"Huye\",\n  \"sector\": \"Tumba\",\n  \"cell\": \"Matyazo\",\n  \"village\": \"Karama\",\n  \"provinceCode\": \"SP\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/locations",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "locations"]
+						}
+					}
+				},
+				{
+					"name": "2. Verify Location Saved",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/locations",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "locations"]
+						}
+					}
+				},
+				{
+					"name": "3. Get Location by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/locations/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "locations", "1"]
+						}
+					}
+				},
+				{
+					"name": "4. Update Location",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"province\": \"Southern Province\",\n  \"district\": \"Huye Updated\",\n  \"sector\": \"Tumba\",\n  \"cell\": \"Matyazo\",\n  \"village\": \"Karama\",\n  \"provinceCode\": \"SP\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/locations/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "locations", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "📄 REQ 3 - Sorting & Pagination (5 Marks)",
+			"description": "Demonstrate pagination and sorting with Pageable",
+			"item": [
+				{
+					"name": "1. Locations - Page 0, Size 5, Sort by District",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/locations/search?province=Kigali&page=0&size=5&sortBy=district",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "locations", "search"],
+							"query": [
+								{"key": "province", "value": "Kigali"},
+								{"key": "page", "value": "0"},
+								{"key": "size", "value": "5"},
+								{"key": "sortBy", "value": "district"}
+							]
+						}
+					}
+				},
+				{
+					"name": "2. Locations - Page 1 (Next Page)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/locations/search?province=Kigali&page=1&size=5&sortBy=district",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "locations", "search"],
+							"query": [
+								{"key": "province", "value": "Kigali"},
+								{"key": "page", "value": "1"},
+								{"key": "size", "value": "5"},
+								{"key": "sortBy", "value": "district"}
+							]
+						}
+					}
+				},
+				{
+					"name": "3. Locations - Sort by Province Code",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/locations/search?province=Kigali&page=0&size=10&sortBy=provinceCode",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "locations", "search"],
+							"query": [
+								{"key": "province", "value": "Kigali"},
+								{"key": "page", "value": "0"},
+								{"key": "size", "value": "10"},
+								{"key": "sortBy", "value": "provinceCode"}
+							]
+						}
+					}
+				},
+				{
+					"name": "4. Users - Paginated Search by Role & Province",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/search?role=VOLUNTEER&province=Kigali City&page=0&size=10&sortBy=name",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "search"],
+							"query": [
+								{"key": "role", "value": "VOLUNTEER"},
+								{"key": "province", "value": "Kigali City"},
+								{"key": "page", "value": "0"},
+								{"key": "size", "value": "10"},
+								{"key": "sortBy", "value": "name"}
+							]
+						}
+					}
+				},
+				{
+					"name": "5. Users - Different Page Size",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/search?role=VOLUNTEER&province=Kigali City&page=0&size=3&sortBy=name",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "search"],
+							"query": [
+								{"key": "role", "value": "VOLUNTEER"},
+								{"key": "province", "value": "Kigali City"},
+								{"key": "page", "value": "0"},
+								{"key": "size", "value": "3"},
+								{"key": "sortBy", "value": "name"}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🔗 REQ 4 - Many-to-Many (3 Marks)",
+			"description": "User ↔ Skill with user_skills join table",
+			"item": [
+				{
+					"name": "1. Get All Skills",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/skills",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "skills"]
+						}
+					}
+				},
+				{
+					"name": "2. Get User with Skills",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/2",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "2"]
+						}
+					}
+				},
+				{
+					"name": "3. Add Skill to User (Many-to-Many)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/2/skills/3",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "2", "skills", "3"]
+						}
+					}
+				},
+				{
+					"name": "4. Get User Skills",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/2/skills",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "2", "skills"]
+						}
+					}
+				},
+				{
+					"name": "5. Remove Skill from User",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/2/skills/3",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "2", "skills", "3"]
+						}
+					}
+				},
+				{
+					"name": "6. Add Another Skill (Show Multiple)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/2/skills/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "2", "skills", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "📌 REQ 5 - One-to-Many (2 Marks)",
+			"description": "Location→User, User→Request, Request→Assignment",
+			"item": [
+				{
+					"name": "1. Get Users by Province (Location→User)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/province/Kigali City",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "province", "Kigali City"]
+						}
+					}
+				},
+				{
+					"name": "2. Get Users by District",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/district/Gasabo",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "district", "Gasabo"]
+						}
+					}
+				},
+				{
+					"name": "3. Create Request (User→Request)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Need plumbing help\",\n  \"description\": \"Leaking pipe in kitchen\",\n  \"category\": \"Plumbing\",\n  \"requesterId\": 1,\n  \"skillId\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/requests",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "requests"]
+						}
+					}
+				},
+				{
+					"name": "4. Get All Requests (Show Requester)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/requests",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "requests"]
+						}
+					}
+				},
+				{
+					"name": "5. Create Assignment (Request→Assignment)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"requestId\": 1,\n  \"volunteerId\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/assignments",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "assignments"]
+						}
+					}
+				},
+				{
+					"name": "6. Get All Assignments (Show Request)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/assignments",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "assignments"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🔍 REQ 7 - existsBy() Method (2 Marks)",
+			"description": "Demonstrate existence checking",
+			"item": [
+				{
+					"name": "1. Check Province Code Exists (TRUE)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/locations/exists/province-code/KGL",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "locations", "exists", "province-code", "KGL"]
+						}
+					}
+				},
+				{
+					"name": "2. Check Province Code Exists (FALSE)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/locations/exists/province-code/NOTEXIST",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "locations", "exists", "province-code", "NOTEXIST"]
+						}
+					}
+				},
+				{
+					"name": "3. Check Email Exists (TRUE)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/exists/email/admin@admin.com",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "exists", "email", "admin@admin.com"]
+						}
+					}
+				},
+				{
+					"name": "4. Check Email Exists (FALSE)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/exists/email/notfound@example.com",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "exists", "email", "notfound@example.com"]
+						}
+					}
+				},
+				{
+					"name": "5. Check Phone Number Exists",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/exists/phone/0781234567",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "exists", "phone", "0781234567"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🌍 REQ 8 - Users by Province (4 Marks)",
+			"description": "Retrieve users by province code OR province name",
+			"item": [
+				{
+					"name": "1. Get Users by Province Code",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/province-code/KGL",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "province-code", "KGL"]
+						}
+					}
+				},
+				{
+					"name": "2. Get Users by Province Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/province/Kigali City",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "province", "Kigali City"]
+						}
+					}
+				},
+				{
+					"name": "3. Get Users by Eastern Province",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/province/Eastern Province",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "province", "Eastern Province"]
+						}
+					}
+				},
+				{
+					"name": "4. Get Volunteers by Province",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/volunteers/province/Kigali City",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "volunteers", "province", "Kigali City"]
+						}
+					}
+				},
+				{
+					"name": "5. Get Users by Province and District",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/location/Kigali City/Gasabo",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "location", "Kigali City", "Gasabo"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🎯 BONUS - Additional Features",
+			"description": "Extra features to impress",
+			"item": [
+				{
+					"name": "Dashboard Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/admin/dashboard/stats",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "admin", "dashboard", "stats"]
+						}
+					}
+				},
+				{
+					"name": "Get All Provinces",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/locations/provinces",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "locations", "provinces"]
+						}
+					}
+				},
+				{
+					"name": "Search Users by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/search?query=John",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "search"],
+							"query": [
+								{"key": "query", "value": "John"}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Total Volunteers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/count/volunteers",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "count", "volunteers"]
+						}
+					}
+				},
+				{
+					"name": "Get Total Citizens",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/users/count/citizens",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "users", "count", "citizens"]
+						}
+					}
+				}
+			]
+		}
+	]
+}

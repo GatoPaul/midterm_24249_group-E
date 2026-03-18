@@ -1,0 +1,391 @@
+# 🎬 VISUAL PRESENTATION FLOW - 12 Minutes
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    PRESENTATION TIMELINE                         │
+│                         (12 minutes)                             │
+└─────────────────────────────────────────────────────────────────┘
+
+⏱️  0:00 - 0:30  │  INTRODUCTION
+═══════════════════════════════════════════════════════════════════
+📢 "Community Support System - Spring Boot Application"
+📢 "Connects citizens with volunteers"
+📢 "Demonstrates all required database relationships"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ SCREEN: Show application running in browser                      │
+│ URL: http://localhost:8081                                       │
+└─────────────────────────────────────────────────────────────────┘
+
+
+⏱️  0:30 - 1:30  │  REQUIREMENT 1: ERD (3 Marks)
+═══════════════════════════════════════════════════════════════════
+📢 "Let me show you the Entity Relationship Diagram"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ SCREEN: Open ERD/Community Support System.png                   │
+└─────────────────────────────────────────────────────────────────┘
+
+📢 Point to each table:
+   ✓ locations (provinces, districts)
+   ✓ users (citizens, volunteers, admins)
+   ✓ skills (volunteer capabilities)
+   ✓ requests (help requests)
+   ✓ assignments (volunteer assignments)
+   ✓ user_skills (join table)
+
+📢 "That's 6 tables, exceeding the requirement of 5"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ POSTMAN: Run folder "📊 REQ 1"                                  │
+│ - GET /api/locations  → Show data                               │
+│ - GET /api/users      → Show data                               │
+│ - GET /api/skills     → Show data                               │
+└─────────────────────────────────────────────────────────────────┘
+
+
+⏱️  1:30 - 2:30  │  REQUIREMENT 2: Save Location (2 Marks)
+═══════════════════════════════════════════════════════════════════
+📢 "Now I'll demonstrate saving a location"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ POSTMAN: Run folder "💾 REQ 2"                                  │
+│                                                                  │
+│ 1. POST /api/locations                                           │
+│    Body: {                                                       │
+│      "province": "Southern Province",                            │
+│      "district": "Huye",                                         │
+│      "provinceCode": "SP"                                        │
+│    }                                                             │
+│                                                                  │
+│    📢 "See the auto-generated locationId"                       │
+│                                                                  │
+│ 2. GET /api/locations                                            │
+│    📢 "Location is now saved in the database"                   │
+└─────────────────────────────────────────────────────────────────┘
+
+📢 EXPLAIN:
+   ✓ "Uses JPA @Entity annotation"
+   ✓ "@GeneratedValue for auto-increment ID"
+   ✓ "@OneToMany relationship with users"
+   ✓ "Foreign key: location_id in users table"
+
+
+⏱️  2:30 - 4:30  │  REQUIREMENT 3: Sorting & Pagination (5 Marks)
+═══════════════════════════════════════════════════════════════════
+📢 "Pagination and sorting using Spring Data JPA's Pageable"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ POSTMAN: Run folder "📄 REQ 3"                                  │
+│                                                                  │
+│ 1. GET /api/locations/search?province=Kigali&page=0&size=5      │
+│                              &sortBy=district                    │
+│                                                                  │
+│    📢 "Page 0, size 5, sorted by district"                      │
+│                                                                  │
+│    SHOW RESPONSE:                                                │
+│    {                                                             │
+│      "content": [...],                                           │
+│      "totalPages": 2,        ← Point to this                    │
+│      "totalElements": 10,    ← Point to this                    │
+│      "first": true,          ← Point to this                    │
+│      "last": false           ← Point to this                    │
+│    }                                                             │
+│                                                                  │
+│ 2. GET /api/locations/search?province=Kigali&page=1&size=5      │
+│    📢 "Page 1 - next page of results"                           │
+│                                                                  │
+│ 3. GET /api/users/search?role=VOLUNTEER&province=Kigali         │
+│                         &page=0&size=10&sortBy=name             │
+│    📢 "Works with users too, sorted by name"                    │
+└─────────────────────────────────────────────────────────────────┘
+
+📢 EXPLAIN:
+   ✓ "PageRequest.of(page, size, Sort.by(field))"
+   ✓ "Database uses SQL LIMIT and OFFSET"
+   ✓ "Loads 10 records instead of 1000"
+   ✓ "Improves performance and memory usage"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ CODE: Show LocationController.java line 88-97                    │
+│       Show UserRepository.java line 62                           │
+└─────────────────────────────────────────────────────────────────┘
+
+
+⏱️  4:30 - 6:00  │  REQUIREMENT 4: Many-to-Many (3 Marks)
+═══════════════════════════════════════════════════════════════════
+📢 "User and Skill have Many-to-Many relationship"
+📢 "One user → multiple skills, One skill → multiple users"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ POSTMAN: Run folder "🔗 REQ 4"                                  │
+│                                                                  │
+│ 1. GET /api/skills                                               │
+│    📢 "Available skills in the system"                          │
+│                                                                  │
+│ 2. GET /api/users/2                                              │
+│    📢 "See the skills array in the response"                    │
+│    SHOW: "skills": [...]                                         │
+│                                                                  │
+│ 3. POST /api/users/2/skills/3                                    │
+│    📢 "Adding skill ID 3 to user ID 2"                          │
+│    📢 "Creates record in user_skills join table"                │
+│                                                                  │
+│ 4. GET /api/users/2/skills                                       │
+│    📢 "Verify skill was added"                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+📢 EXPLAIN:
+   ✓ "Join table: user_skills"
+   ✓ "Columns: user_id, skill_id"
+   ✓ "Composite primary key prevents duplicates"
+   ✓ "@ManyToMany with @JoinTable annotation"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ CODE: Show User.java lines 64-71                                 │
+│       @ManyToMany(fetch = FetchType.EAGER)                       │
+│       @JoinTable(                                                │
+│           name = "user_skills",                                  │
+│           joinColumns = @JoinColumn(name = "user_id"),           │
+│           inverseJoinColumns = @JoinColumn(name = "skill_id")    │
+│       )                                                          │
+└─────────────────────────────────────────────────────────────────┘
+
+
+⏱️  6:00 - 7:00  │  REQUIREMENT 5: One-to-Many (2 Marks)
+═══════════════════════════════════════════════════════════════════
+📢 "Three One-to-Many relationships with foreign keys"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ POSTMAN: Run folder "📌 REQ 5"                                  │
+│                                                                  │
+│ 1. GET /api/users/province/Kigali City                           │
+│    📢 "One location → many users"                               │
+│    📢 "Foreign key: location_id in users table"                 │
+│                                                                  │
+│ 2. POST /api/requests                                            │
+│    Body: {                                                       │
+│      "title": "Need plumbing help",                              │
+│      "requesterId": 1,                                           │
+│      "skillId": 1                                                │
+│    }                                                             │
+│    📢 "One user → many requests"                                │
+│    📢 "Foreign key: requester_id in requests table"             │
+│                                                                  │
+│ 3. GET /api/assignments                                          │
+│    📢 "One request → many assignments"                          │
+│    📢 "Foreign key: request_id in assignments table"            │
+└─────────────────────────────────────────────────────────────────┘
+
+📢 EXPLAIN:
+   ✓ "Location → User (location_id FK)"
+   ✓ "User → Request (requester_id FK)"
+   ✓ "Request → Assignment (request_id FK)"
+   ✓ "@ManyToOne on child, @OneToMany on parent"
+
+
+⏱️  7:00 - 7:30  │  REQUIREMENT 6: One-to-One (2 Marks)
+═══════════════════════════════════════════════════════════════════
+📢 "Request has one active assignment at a time"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ POSTMAN: Show assignments                                        │
+│ GET /api/assignments                                             │
+└─────────────────────────────────────────────────────────────────┘
+
+📢 EXPLAIN:
+   ✓ "One request → one active assignment"
+   ✓ "Query: findByRequestAndCompletedAtIsNull"
+   ✓ "Unique constraint on foreign key"
+   ✓ "Once completed, new assignment can be created"
+
+
+⏱️  7:30 - 8:30  │  REQUIREMENT 7: existsBy() (2 Marks)
+═══════════════════════════════════════════════════════════════════
+📢 "Existence checking without loading entity"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ POSTMAN: Run folder "🔍 REQ 7"                                  │
+│                                                                  │
+│ 1. GET /api/locations/exists/province-code/KGL                   │
+│    Response: true                                                │
+│    📢 "Province code KGL exists"                                │
+│                                                                  │
+│ 2. GET /api/locations/exists/province-code/NOTEXIST             │
+│    Response: false                                               │
+│    📢 "Province code NOTEXIST doesn't exist"                    │
+│                                                                  │
+│ 3. GET /api/users/exists/email/admin@admin.com                  │
+│    Response: true                                                │
+│    📢 "Email exists - used for validation"                      │
+│                                                                  │
+│ 4. GET /api/users/exists/email/notfound@example.com             │
+│    Response: false                                               │
+│    📢 "Email doesn't exist - can register"                      │
+└─────────────────────────────────────────────────────────────────┘
+
+📢 EXPLAIN:
+   ✓ "Returns boolean (true/false)"
+   ✓ "Uses COUNT query: SELECT COUNT(*) > 0"
+   ✓ "More efficient than findBy"
+   ✓ "Doesn't load entity into memory"
+   ✓ "Used for validation before creating records"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ CODE: Show LocationRepository.java line 26                       │
+│       boolean existsByProvinceCode(String provinceCode);         │
+│                                                                  │
+│       Show UserRepository.java line 51                           │
+│       boolean existsByEmail(String email);                       │
+└─────────────────────────────────────────────────────────────────┘
+
+
+⏱️  8:30 - 10:00 │  REQUIREMENT 8: Users by Province (4 Marks)
+═══════════════════════════════════════════════════════════════════
+📢 "Two implementations: by province code AND by province name"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ POSTMAN: Run folder "🌍 REQ 8"                                  │
+│                                                                  │
+│ 1. GET /api/users/province-code/KGL                              │
+│    📢 "Retrieve users by province code"                         │
+│    📢 "Uses JPQL with JOIN"                                     │
+│                                                                  │
+│ 2. GET /api/users/province/Kigali City                           │
+│    📢 "Retrieve users by province name"                         │
+│    📢 "Same users, different query method"                      │
+│                                                                  │
+│ 3. GET /api/users/volunteers/province/Kigali City               │
+│    📢 "Filter by role - only volunteers"                        │
+│                                                                  │
+│ 4. GET /api/users/location/Kigali City/Gasabo                   │
+│    📢 "Filter by province AND district"                         │
+└─────────────────────────────────────────────────────────────────┘
+
+📢 EXPLAIN QUERY LOGIC:
+   ✓ "JPQL: SELECT u FROM User u WHERE u.location.provinceCode = :provinceCode"
+   ✓ "Navigates relationship: User → Location → provinceCode"
+   ✓ "SQL: SELECT u.* FROM users u INNER JOIN locations l"
+   ✓ "      ON u.location_id = l.location_id"
+   ✓ "      WHERE l.province_code = ?"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ CODE: Show UserRepository.java lines 25-31                       │
+│                                                                  │
+│ @Query("SELECT u FROM User u WHERE u.location.provinceCode...")  │
+│ List<User> findByLocationProvinceCode(@Param("provinceCode")...);│
+│                                                                  │
+│ @Query("SELECT u FROM User u WHERE u.location.province = ...")   │
+│ List<User> findByLocationProvince(@Param("province") ...);       │
+└─────────────────────────────────────────────────────────────────┘
+
+
+⏱️  10:00 - 10:30 │  BONUS: Additional Features
+═══════════════════════════════════════════════════════════════════
+📢 "Let me show some additional features"
+
+┌─────────────────────────────────────────────────────────────────┐
+│ POSTMAN: Run folder "🎯 BONUS"                                  │
+│                                                                  │
+│ GET /api/admin/dashboard/stats                                   │
+│ 📢 "Dashboard with statistics"                                  │
+│                                                                  │
+│ Response shows:                                                  │
+│ - Total users                                                    │
+│ - Total volunteers                                               │
+│ - Total requests                                                 │
+│ - Completed assignments                                          │
+└─────────────────────────────────────────────────────────────────┘
+
+
+⏱️  10:30 - 12:00 │  QUESTIONS & ANSWERS
+═══════════════════════════════════════════════════════════════════
+
+EXPECTED QUESTIONS:
+
+Q: "How does pagination improve performance?"
+┌─────────────────────────────────────────────────────────────────┐
+│ A: "Instead of loading 1000 records into memory, we load only   │
+│     10 at a time. Database uses LIMIT/OFFSET. Reduces memory    │
+│     usage, speeds up queries, improves user experience."        │
+└─────────────────────────────────────────────────────────────────┘
+
+Q: "Explain the Many-to-Many relationship"
+┌─────────────────────────────────────────────────────────────────┐
+│ A: "User and Skill. One user can have multiple skills, one      │
+│     skill can belong to multiple users. Uses join table         │
+│     user_skills with columns user_id and skill_id. Composite    │
+│     primary key prevents duplicates."                           │
+└─────────────────────────────────────────────────────────────────┘
+
+Q: "What's the difference between existsBy and findBy?"
+┌─────────────────────────────────────────────────────────────────┐
+│ A: "existsBy returns boolean using COUNT query. findBy loads    │
+│     entire entity. existsBy is more efficient for validation    │
+│     like checking if email exists before registration."         │
+└─────────────────────────────────────────────────────────────────┘
+
+Q: "Show me the SQL generated for users by province"
+┌─────────────────────────────────────────────────────────────────┐
+│ A: "SELECT u.* FROM users u INNER JOIN locations l              │
+│     ON u.location_id = l.location_id                            │
+│     WHERE l.province_code = ?                                   │
+│     The JPQL query is translated to SQL with proper JOIN."      │
+└─────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════
+                         CONCLUSION
+═══════════════════════════════════════════════════════════════════
+
+📢 "To summarize:"
+   ✓ 6 tables (exceeds requirement of 5)
+   ✓ Complete CRUD for locations with relationships
+   ✓ Pagination and sorting with Pageable
+   ✓ Many-to-Many: User ↔ Skill
+   ✓ One-to-Many: Location→User, User→Request, Request→Assignment
+   ✓ One-to-One: Request→Active Assignment
+   ✓ 6 existsBy implementations
+   ✓ Users by province code AND province name
+
+📢 "All requirements met: 23/23 marks"
+
+📢 "Thank you! Any questions?"
+
+
+═══════════════════════════════════════════════════════════════════
+                      EMERGENCY BACKUP
+═══════════════════════════════════════════════════════════════════
+
+IF POSTMAN FAILS:
+→ Use browser: http://localhost:8081/api/users
+→ Show Swagger UI: http://localhost:8081/swagger-ui.html
+→ Show code and explain logic
+
+IF APPLICATION CRASHES:
+→ Restart: mvnw spring-boot:run
+→ While waiting, show ERD and explain relationships
+→ Show code implementation
+
+IF NERVOUS:
+→ Take deep breath
+→ Remember: You built this
+→ You know it inside out
+→ You've got this! 💪
+
+
+═══════════════════════════════════════════════════════════════════
+                    CONFIDENCE AFFIRMATIONS
+═══════════════════════════════════════════════════════════════════
+
+✅ I have 6 tables (exceeds requirement)
+✅ I have all three relationship types
+✅ I have pagination and sorting
+✅ I have 6 existsBy implementations
+✅ I have dual implementation for users by province
+✅ My code is clean and well-structured
+✅ I understand every line of code
+✅ I'm ready for any question
+
+🚀 YOU'RE GOING TO CRUSH THIS PRESENTATION! 🚀
+```

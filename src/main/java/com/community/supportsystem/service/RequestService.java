@@ -1,0 +1,148 @@
+package com.community.supportsystem.service;
+
+import com.community.supportsystem.model.Request;
+import com.community.supportsystem.model.RequestStatus;
+import com.community.supportsystem.model.User;
+import com.community.supportsystem.repository.RequestRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class RequestService {
+    
+    @Autowired
+    private RequestRepository requestRepository;
+    
+    // Create
+    public Request createRequest(Request request) {
+        return requestRepository.save(request);
+    }
+    
+    // Read
+    public List<Request> getAllRequests() {
+        return requestRepository.findAll();
+    }
+    
+    public Optional<Request> getRequestById(Long id) {
+        return requestRepository.findById(id);
+    }
+    
+    public List<Request> getRequestsByStatus(RequestStatus status) {
+        return requestRepository.findByStatus(status);
+    }
+    
+    public List<Request> getRequestsByCitizen(User citizen) {
+        return requestRepository.findByRequester(citizen);
+    }
+    
+    public List<Request> getRequestsByCitizenId(Long citizenId) {
+        return requestRepository.findByRequesterUserId(citizenId);
+    }
+    
+    public List<Request> getPendingRequests() {
+        return requestRepository.findByStatusOrderByCreatedAtDesc(RequestStatus.PENDING);
+    }
+    
+    public List<Request> getRequestsByProvince(String province) {
+        return requestRepository.findByLocationProvince(province);
+    }
+    
+    public List<Request> getPendingRequestsByProvince(String province) {
+        return requestRepository.findPendingRequestsByProvince(province);
+    }
+    
+    public List<Request> getRequestsCreatedAfter(LocalDateTime date) {
+        return requestRepository.findByCreatedAtAfter(date);
+    }
+    
+    public List<Request> getRecentRequests() {
+        LocalDateTime weekAgo = LocalDateTime.now().minusDays(7);
+        return requestRepository.findRecentRequests(weekAgo);
+    }
+    
+    public Page<Request> getRequestsByStatusAndProvince(RequestStatus status, String province, Pageable pageable) {
+        return requestRepository.findByStatusAndRequester_Location_Province(status, province, pageable);
+    }
+    
+    public List<Request> searchRequestsByTitle(String title) {
+        return requestRepository.findByTitleContainingIgnoreCase(title);
+    }
+    
+    // Update
+    public Request updateRequest(Long id, Request requestDetails) {
+        return requestRepository.findById(id)
+                .map(request -> {
+                    request.setTitle(requestDetails.getTitle());
+                    request.setDescription(requestDetails.getDescription());
+                    request.setStatus(requestDetails.getStatus());
+                    return requestRepository.save(request);
+                })
+                .orElseThrow(() -> new RuntimeException("Request not found with id: " + id));
+    }
+    
+    public Request updateRequestStatus(Long id, RequestStatus status) {
+        return requestRepository.findById(id)
+                .map(request -> {
+                    request.setStatus(status);
+                    return requestRepository.save(request);
+                })
+                .orElseThrow(() -> new RuntimeException("Request not found with id: " + id));
+    }
+    
+    // Delete
+    public void deleteRequest(Long id) {
+        requestRepository.deleteById(id);
+    }
+    
+    // Utility methods
+    public boolean existsByTitleAndCitizen(String title, User citizen) {
+        return requestRepository.existsByTitleAndRequester(title, citizen);
+    }
+    
+    public long countRequestsByStatus(RequestStatus status) {
+        return requestRepository.countByStatus(status);
+    }
+    
+    public long getTotalPendingRequests() {
+        return requestRepository.countByStatus(RequestStatus.PENDING);
+    }
+    
+    public long getTotalCompletedRequests() {
+        return requestRepository.countByStatus(RequestStatus.COMPLETED);
+    }
+    
+    public Page<Request> searchRequests(RequestStatus status, String province, String category, String title, Long citizenId, Pageable pageable) {
+        // For now, implement basic filtering - can be enhanced with Specifications
+        if (citizenId != null) {
+            if (status != null) {
+                return requestRepository.findByRequesterUserIdAndStatus(citizenId, status, pageable);
+            }
+            return requestRepository.findByRequesterUserId(citizenId, pageable);
+        }
+        
+        if (status != null && province != null) {
+            return requestRepository.findByStatusAndRequester_Location_Province(status, province, pageable);
+        }
+        
+        if (status != null) {
+            return requestRepository.findByStatus(status, pageable);
+        }
+        
+        return requestRepository.findAll(pageable);
+    }
+    
+    public java.util.Map<String, Long> getCitizenRequestStats(Long citizenId) {
+        java.util.Map<String, Long> stats = new java.util.HashMap<>();
+        stats.put("total", requestRepository.countByRequesterUserId(citizenId));
+        stats.put("pending", requestRepository.countByRequesterUserIdAndStatus(citizenId, RequestStatus.PENDING));
+        stats.put("accepted", requestRepository.countByRequesterUserIdAndStatus(citizenId, RequestStatus.ACCEPTED));
+        stats.put("completed", requestRepository.countByRequesterUserIdAndStatus(citizenId, RequestStatus.COMPLETED));
+        return stats;
+    }
+}

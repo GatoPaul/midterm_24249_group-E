@@ -1,0 +1,253 @@
+{
+	"info": {
+		"name": "Community Support System API",
+		"description": "Simple REST API for connecting citizens with volunteers",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"version": "3.0.0"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phoneNumber\": \"0781234567\",\n  \"password\": \"password123\",\n  \"role\": \"VOLUNTEER\",\n  \"province\": \"Kigali City\",\n  \"district\": \"Gasabo\",\n  \"sector\": \"Remera\",\n  \"cell\": \"Rukiri I\",\n  \"village\": \"Amahoro\",\n  \"skills\": [{\"skillId\": 1}]\n}"
+						},
+						"url": {"raw": "http://localhost:8081/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "auth", "register"]}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {"raw": "http://localhost:8081/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "auth", "login"]}
+					}
+				},
+				{
+					"name": "Admin Login",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@admin.com\",\n  \"password\": \"12345678\"\n}"
+						},
+						"url": {"raw": "http://localhost:8081/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "auth", "login"]}
+					}
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/users", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "users"]}
+					}
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/users/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "users", "1"]}
+					}
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Updated\",\n  \"email\": \"john@example.com\",\n  \"phoneNumber\": \"0781234567\",\n  \"role\": \"VOLUNTEER\"\n}"
+						},
+						"url": {"raw": "http://localhost:8081/api/users/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "users", "1"]}
+					}
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"url": {"raw": "http://localhost:8081/api/users/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "users", "1"]}
+					}
+				},
+				{
+					"name": "Get Users by Role",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/users/role/VOLUNTEER", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "users", "role", "VOLUNTEER"]}
+					}
+				}
+			]
+		},
+		{
+			"name": "Requests",
+			"item": [
+				{
+					"name": "Create Request",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Need help with groceries\",\n  \"description\": \"Need someone to deliver groceries\",\n  \"category\": \"Delivery\",\n  \"requesterId\": 1,\n  \"skillId\": 1\n}"
+						},
+						"url": {"raw": "http://localhost:8081/api/requests", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "requests"]}
+					}
+				},
+				{
+					"name": "Get All Requests",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/requests", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "requests"]}
+					}
+				},
+				{
+					"name": "Get Request by ID",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/requests/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "requests", "1"]}
+					}
+				},
+				{
+					"name": "Update Request",
+					"request": {
+						"method": "PUT",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Updated request\",\n  \"description\": \"Updated description\",\n  \"status\": \"IN_PROGRESS\"\n}"
+						},
+						"url": {"raw": "http://localhost:8081/api/requests/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "requests", "1"]}
+					}
+				},
+				{
+					"name": "Delete Request",
+					"request": {
+						"method": "DELETE",
+						"url": {"raw": "http://localhost:8081/api/requests/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "requests", "1"]}
+					}
+				}
+			]
+		},
+		{
+			"name": "Assignments",
+			"item": [
+				{
+					"name": "Create Assignment",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"requestId\": 1,\n  \"volunteerId\": 2\n}"
+						},
+						"url": {"raw": "http://localhost:8081/api/assignments", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "assignments"]}
+					}
+				},
+				{
+					"name": "Get All Assignments",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/assignments", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "assignments"]}
+					}
+				},
+				{
+					"name": "Get Assignment by ID",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/assignments/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "assignments", "1"]}
+					}
+				},
+				{
+					"name": "Complete Assignment",
+					"request": {
+						"method": "PATCH",
+						"url": {"raw": "http://localhost:8081/api/assignments/1/complete", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "assignments", "1", "complete"]}
+					}
+				}
+			]
+		},
+		{
+			"name": "Skills",
+			"item": [
+				{
+					"name": "Get All Skills",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/skills", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "skills"]}
+					}
+				},
+				{
+					"name": "Create Skill",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"skillName\": \"Programming\",\n  \"description\": \"Software development\"\n}"
+						},
+						"url": {"raw": "http://localhost:8081/api/skills", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "skills"]}
+					}
+				},
+				{
+					"name": "Get Skill by ID",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/skills/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "skills", "1"]}
+					}
+				}
+			]
+		},
+		{
+			"name": "Locations",
+			"item": [
+				{
+					"name": "Get All Locations",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/locations", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "locations"]}
+					}
+				},
+				{
+					"name": "Get Location by ID",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/locations/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "locations", "1"]}
+					}
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Get Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"url": {"raw": "http://localhost:8081/api/admin/dashboard/stats", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "admin", "dashboard", "stats"]}
+					}
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"url": {"raw": "http://localhost:8081/api/admin/users/1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["api", "admin", "users", "1"]}
+					}
+				}
+			]
+		}
+	]
+}
